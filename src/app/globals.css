@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-foreground: #000;
+  --color-background-start: #d6dbdc;
+  --color-background-end: #fff;
+}
+
+body {
+  color: var(--color-foreground);
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--color-background-end)
+    )
+    var(--color-background-start);
+}

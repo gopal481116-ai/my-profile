@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Trade {
+  id              Int      @id @default(autoincrement())
+
+  // From April 2017 to Mar 2026
+  prevSellRate    Float?
+  prevSellValue   Float?
+  prevRealizedPnL Float?
+
+  // From April 2026 to Mar 20__
+  symbol          String?
+  quantity        Int?
+  buyRate         Float?
+  buyValue        Float?
+  sellRate        Float?
+  sellValue       Float?
+  adjustedPnL     Float?
+  realizedPnL     Float?
+
+  createdAt       DateTime @default(now())
+}
